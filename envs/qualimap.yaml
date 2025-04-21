@@ -1,0 +1,6 @@
+# envs/qualimap.yaml
+channels: [bioconda, conda-forge]
+dependencies:
+  - qualimap=2.2.2a
+  - openjdk=11          # runtime for Qualimap GUI/CLI
+

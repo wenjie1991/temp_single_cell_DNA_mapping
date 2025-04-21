@@ -1,0 +1,5 @@
+# envs/samtools.yaml
+channels: [bioconda, conda-forge, defaults]
+dependencies:
+  - samtools=1.17
+

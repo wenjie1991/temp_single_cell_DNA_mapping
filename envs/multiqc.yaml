@@ -1,0 +1,6 @@
+# envs multiqc.yaml
+channels:
+  - bioconda
+  - conda-forge
+dependencies:
+  - multiqc =1.24.1   
