@@ -1,6 +1,7 @@
 .snakemake
+.nextflow*
 bk
 data
 results
 tmp
-
+work

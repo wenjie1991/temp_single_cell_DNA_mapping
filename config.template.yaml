@@ -1,12 +1,12 @@
-# config.yaml ------------------------------------------------------------
-output_prefix: "results"          # where everything is written
-sample_table: "manifest_KO52.tsv"
-genome_dir: "../../data/STAR_2.7.10a"
-run_name:  "KO52"
+# Example params file for Nextflow (`-params-file config.yaml`)
+output_prefix: "results"
+sample_table: "manifest.template.tsv"
+genome_dir: "/path/to/STAR/index"
+run_name: "example_run"
 
 threads:
   star: 12
   samtools: 12
+
 memory:
   per_thread: "5G"
-
