@@ -101,22 +101,21 @@ process STAR_ALIGN {
 
     script:
     def manifestText = manifestLines.join('\n') + '\n'
-    """
-    cat > star_manifest.tsv <<'EOF'
-    ${manifestText}
-    EOF
+"""
+cat > star_manifest.tsv <<'EOF'
+${manifestText}EOF
 
-    STAR --genomeDir ${genomeDir} \\
-         --readFilesManifest star_manifest.tsv \\
-         --runThreadN ${task.cpus} \\
-         --runMode alignReads \\
-         --outFileNamePrefix ${params.run_name} \\
-         --readFilesCommand zcat \\
-         --runDirPerm All_RWX \\
-         --outSAMtype BAM SortedByCoordinate \\
-         --outFilterMultimapNmax 1 \\
-         --outSAMattributes RG
-    """.stripIndent()
+STAR --genomeDir ${genomeDir} \\
+     --readFilesManifest star_manifest.tsv \\
+     --runThreadN ${task.cpus} \\
+     --runMode alignReads \\
+     --outFileNamePrefix ${params.run_name} \\
+     --readFilesCommand zcat \\
+     --runDirPerm All_RWX \\
+     --outSAMtype BAM SortedByCoordinate \\
+     --outFilterMultimapNmax 1 \\
+     --outSAMattributes RG
+"""
 }
 
 process SPLIT_BAM {
@@ -133,7 +132,7 @@ process SPLIT_BAM {
 
     script:
     """
-    samtools split -d RG ${bam} -@ ${task.cpus} \\
+    samtools split ${bam} -@ ${task.cpus} \\
         --verbosity 2 \\
         -f '${params.run_name}Aligned.sortedByCoord.out_%!.bam' \\
         --write-index
@@ -264,7 +263,7 @@ workflow {
     starResults = STAR_ALIGN(Channel.value(starManifestLines), Channel.value(genomeDir))
     splitResults = SPLIT_BAM(starResults.bam)
 
-    splitBams = splitResults.bam.map { bam ->
+    splitBams = splitResults.bam.flatten().map { bam ->
         tuple(extractSampleFromSplitBam(bam), bam)
     }
 

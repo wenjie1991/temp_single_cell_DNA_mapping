@@ -19,6 +19,7 @@ The pipeline performs the following steps:
 - `main.nf`: Nextflow pipeline entrypoint.
 - `nextflow.config`: default parameters and execution profiles.
 - `config.template.yaml`: example params file for `-params-file`.
+- `config.demo.yaml`: runnable demo params file for the bundled KO52 subset.
 - `manifest.template.tsv`: example sample manifest.
 - `envs/*.yaml`: Conda environments used by Nextflow processes.
 - `Snakefile`: previous Snakemake implementation kept for reference during migration.
@@ -73,6 +74,18 @@ nextflow run main.nf -profile conda -params-file config.yaml
 ```sh
 nextflow run main.nf -profile conda -params-file config.yaml -resume
 ```
+
+## Demo Run
+
+The repository includes a bundled demo dataset under `data/KO52_DNASeq/` and a ready-to-run parameter file in `config.demo.yaml`.
+
+Run the demo locally with a 5-core cap:
+
+```sh
+nextflow run main.nf -profile conda,local5 -params-file config.demo.yaml -resume
+```
+
+The `local5` profile limits the local executor to 5 CPUs total. Demo outputs are published under `tmp/demo_results/`.
 
 ## Parameters
 
@@ -165,5 +178,4 @@ apptainer shell \
   --pwd /workspace \
   toolchain/
 ```
-
 

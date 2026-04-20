@@ -1,0 +1,11 @@
+output_prefix: "tmp/demo_results"
+sample_table: "manifest.template.tsv"
+genome_dir: "../../data/STAR_2.7.10a"
+run_name: "KO52_demo"
+
+threads:
+  star: 5
+  samtools: 5
+
+memory:
+  per_thread: "4G"
